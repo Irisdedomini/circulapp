@@ -1,8 +1,8 @@
 // src/pages/DashboardUsuario.jsx - Versión corregida
 import { useContext, useEffect, useState } from 'react';
-import { AuthContext } from '../contexts/AuthContext';
+import { AuthContext } from '../context/AuthContext';
 import Layout from '../components/Layout';
-import { LoadingSpinner, ItemSkeleton } from '../components/LoadingSpinner';
+import { LoadingSpinner, ItemSkeleton } from '../component/LoadingSpinner';
 import { useErrorHandler, ErrorToast } from '../hooks/useErrorHandler';
 import API from '../services/Api';
 import { useNavigate } from 'react-router-dom';

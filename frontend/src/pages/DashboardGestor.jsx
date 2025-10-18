@@ -1,6 +1,6 @@
 // frontend/src/pages/DashboardGestor.jsx
 import { useContext, useEffect, useState, useCallback } from 'react';
-import { AuthContext } from '../contexts/AuthContext';
+import { AuthContext } from '../context/AuthContext';
 import Layout from '../components/Layout';
 import API from '../services/Api';
 import { useNavigate } from 'react-router-dom';

@@ -1,6 +1,6 @@
 // frontend/src/pages/DashboardAdmin.jsx
 import { useContext, useEffect, useState } from 'react';
-import { AuthContext } from '../contexts/AuthContext';
+import { AuthContext } from '../context/AuthContext';
 import Layout from '../components/Layout';
 import API from '../services/Api';
 import { useNavigate } from 'react-router-dom';

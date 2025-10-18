@@ -1,42 +1,22 @@
-// frontend/src/pages/Dashboard.jsx
-import { useContext } from 'react';
-import { AuthContext } from '../contexts/AuthContext';
-import { useNavigate } from 'react-router-dom';
+// src/pages/Dashboard.jsx
+import React from 'react';
 import Layout from '../components/Layout';
+import ProductCard from '../components/ProductCard';
 
-// Importa todos los dashboards
-import DashboardUsuario from './DashboardUsuario';
-import DashboardGestor from './DashboardGestor';
-import DashboardCoordinador from './DashboardCoordinador';
-import DashboardAdmin from './DashboardAdmin';
+const sampleProducts = [
+    { id: 1, name: 'Cartón', type: 'Reciclable', quantity: 10, image: 'https://via.placeholder.com/150' },
+    { id: 2, name: 'Botella PET', type: 'Reciclable', quantity: 5, image: 'https://via.placeholder.com/150' },
+];
 
 export default function Dashboard() {
-  const { user } = useContext(AuthContext);
-  const navigate = useNavigate();
-
-  // Redirigir si no hay usuario
-  if (!user) {
-    navigate('/login');
-    return null;
-  }
-
-  // Renderizar según el rol
-  switch (user.role) {
-    case 'user':
-      return <DashboardUsuario />;
-    case 'gestor':
-      return <DashboardGestor />;
-    case 'coordinador':
-      return <DashboardCoordinador />;
-    case 'admin':
-      return <DashboardAdmin />;
-    default:
-      return (
+    return (
         <Layout>
-          <div className="max-w-4xl mx-auto py-12 text-center">
-            <p className="text-text-secondary">No se encontró un panel para tu rol: {user.role}</p>
-          </div>
+            <h1>Bienvenido a Circulapp</h1>
+            <div style={{ display: 'flex', flexWrap: 'wrap' }}>
+                {sampleProducts.map(product => (
+                    <ProductCard key={product.id} product={product} />
+                ))}
+            </div>
         </Layout>
-      );
-  }
+    );
 }
